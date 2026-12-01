@@ -11,7 +11,7 @@ namespace BoardGameDesktop
         {
             if (args.Length > 0 && args[0] == "--stat")
             {
-                
+                Statisztika.Run();
             }
             else
             {

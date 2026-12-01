@@ -7,7 +7,7 @@ namespace BoardGameDesktop
 {
     internal class Database
     {
-        private const string connectionString = "server=localhost;db=boardgamedb;uid=root;pwd=;";
+        private const string connectionString = "server=localhost;database=boardgamedb;uid=root;pwd=;";
 
         public static List<BoardGame> GetAllBoardGames()
         {
