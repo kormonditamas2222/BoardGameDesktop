@@ -30,5 +30,19 @@ namespace BoardGameDesktop
             }
             return boardGames;
         }
+
+        public static void AddBoardGame(string name, string category, int players)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                string query = "INSERT INTO boardgames (name, category, players) VALUES (@name, @category, @players)";
+                MySqlCommand command = new MySqlCommand(query, connection);
+                command.Parameters.AddWithValue("@name", name);
+                command.Parameters.AddWithValue("@category", category);
+                command.Parameters.AddWithValue("@players", players);
+                command.ExecuteNonQuery();
+            }
+        }
     }
 }
