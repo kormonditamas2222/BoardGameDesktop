@@ -44,5 +44,23 @@ namespace BoardGameDesktop
                 command.ExecuteNonQuery();
             }
         }
-    }
+
+        public static List<string> GetCategories()
+        {
+            List<string> categories = new List<string>();
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                string query = "SELECT DISTINCT category FROM boardgames";
+                MySqlCommand command = new MySqlCommand(query, connection);
+                MySqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    string category = reader.GetString("category");
+                    categories.Add(category);
+                }
+            }
+            return categories;
+        }
+    }           
 }

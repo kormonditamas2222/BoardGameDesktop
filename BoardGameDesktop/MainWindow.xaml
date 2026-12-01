@@ -22,7 +22,9 @@
             <TextBlock Text="Társasjáték neve:" />
             <TextBox x:Name="tbName" Margin="0, 5, 0, 5"/>
             <TextBlock Text="Kategória:" />
-            <TextBox x:Name="tbCategory" Margin="0, 5, 0, 5"/>
+            <ComboBox x:Name="cbCategory">
+                
+            </ComboBox>
             <TextBlock Text="Játékosok száma:" />
             <TextBox x:Name="tbPlayers" Margin="0, 5, 0, 5"/>
             <Button x:Name="btnAdd" Content="Hozzáadás" Click="btnAdd_Click"/>

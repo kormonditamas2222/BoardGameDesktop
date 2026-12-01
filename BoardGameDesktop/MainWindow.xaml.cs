@@ -23,6 +23,7 @@ namespace BoardGameDesktop
             try
             {
                 dgBoardGames.ItemsSource = Database.GetAllBoardGames();
+                cbCategory.ItemsSource = Database.GetCategories();
             }
             catch (Exception ex)
             {
@@ -33,7 +34,7 @@ namespace BoardGameDesktop
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(tbName.Text) || string.IsNullOrWhiteSpace(tbCategory.Text) || string.IsNullOrWhiteSpace(tbPlayers.Text))
+            if (string.IsNullOrWhiteSpace(tbName.Text) || cbCategory.SelectedItem == null || string.IsNullOrWhiteSpace(tbPlayers.Text))
             {
                 MessageBox.Show("Kérlek töltsd ki az összes mezőt!", "Hiba", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -46,10 +47,11 @@ namespace BoardGameDesktop
 
             try
             {
-                Database.AddBoardGame(tbName.Text, tbCategory.Text, players);
+                Database.AddBoardGame(tbName.Text, cbCategory.Text, players);
                 dgBoardGames.ItemsSource = Database.GetAllBoardGames();
+                cbCategory.ItemsSource = Database.GetCategories();
                 tbName.Clear();
-                tbCategory.Clear();
+                cbCategory.SelectedItem = null;
                 tbPlayers.Clear();
             }
             catch (Exception ex)
